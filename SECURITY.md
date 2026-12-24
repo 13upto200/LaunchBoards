@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) | [Deutsch](#deutsch)
 
 ---
@@ -25,9 +29,7 @@ If you discover a potential security vulnerability in LaunchBoards or its underl
    Navigate to **Security > Advisories > Report a vulnerability** in the canonical repository [file-bricks/SoftwareCenter](https://github.com/file-bricks/SoftwareCenter) to open a confidential report.
 2. **Direct Contact:**
    Send an email to:
-   - `security@open-bricks.org`
-   - `security@file-bricks.org`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de`
 
 Include as much information as possible:
 - Steps to reproduce the issue
@@ -79,9 +81,7 @@ Wenn du eine potenzielle Sicherheitslücke in LaunchBoards oder der zugrundelieg
    Öffne im kanonischen Repository [file-bricks/SoftwareCenter](https://github.com/file-bricks/SoftwareCenter) unter **Security > Advisories > Report a vulnerability** einen vertraulichen Bericht.
 2. **Direkter Kontakt:**
    Sende eine E-Mail an:
-   - `security@open-bricks.org`
-   - `security@file-bricks.org`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de`
 
 Bitte folgende Angaben beifügen:
 - Schritte zur Reproduktion des Problems
