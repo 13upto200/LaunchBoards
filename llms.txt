@@ -54,7 +54,7 @@ Evaluated against Windows Start Menu / Taskbar, Microsoft PowerToys Run / Flow L
 - **INV-LOCAL-07 (Schema Parity):** Compatible with standard profile schema (`softwarecenter-profile-v1.json`).
 - **INV-LOCAL-08 (Canonical Authority):** All core engine code, tests, and CI workflows reside in `file-bricks/SoftwareCenter`.
 - **INV-LOCAL-09 (Bilingual Parity):** Complete parity between English and German documentation (`P-006`).
-- **INV-LOCAL-10 (Security SLA):** 48-hour response confirmation and 5-day triage commitment.
+- **INV-LOCAL-10 (Security SLA):** 48-hour response confirmation and 5-day triage goal.
 
 ## Contract Test Suite
 

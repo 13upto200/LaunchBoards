@@ -11,12 +11,9 @@
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6.svg?logo=windows&logoColor=white" alt="Platform: Windows"></a>
   <a href="THIRD_PARTY_LICENSES.md"><img src="https://img.shields.io/badge/Network-Zero%20Egress-brightgreen.svg" alt="Zero Network Egress"></a>
   <a href="THIRD_PARTY_LICENSES.md"><img src="https://img.shields.io/badge/Privileges-RunAsInvoker-brightgreen.svg" alt="Unprivileged RunAsInvoker"></a>
-  <a href="https://github.com/file-bricks/LaunchBoards/actions"><img src="https://img.shields.io/badge/Tests-21%20passed%20%7C%20100%25-brightgreen.svg" alt="Contract Tests: 21 passed"></a>
-  <a href="THIRD_PARTY_LICENSES.md"><img src="https://img.shields.io/badge/Third--Party%20Licenses-Audited%20(MIT%2FLGPLv3)-brightgreen.svg" alt="Third-Party Licenses Audited"></a>
   <a href="https://github.com/file-bricks/SoftwareCenter"><img src="https://img.shields.io/badge/Codebase-SoftwareCenter-orange.svg" alt="Sister Product Codebase"></a>
   <a href="https://github.com/file-bricks"><img src="https://img.shields.io/badge/Ecosystem-file--bricks-blue.svg" alt="Ecosystem: file-bricks"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/Umbrella-open--bricks-purple.svg" alt="Umbrella: open-bricks"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security-48h%20SLA-brightgreen.svg" alt="Security SLA"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg" alt="LLM Context Available"></a>
 </p>
 
@@ -40,7 +37,7 @@
 - [Why Two Names for One App?](#why-two-names-for-one-app)
 - [Architecture & Profile Isolation](#architecture--profile-isolation)
 - [Workspace Launch Lifecycle](#workspace-launch-lifecycle)
-- [Comparative Matrix vs. Alternatives](#comparative-matrix-vs-alternatives)
+- [At a glance](#at-a-glance)
 - [Core Features](#core-features)
 - [Getting Started & How to Run](#getting-started--how-to-run)
 - [System Invariants & Governance](#system-invariants--governance)
@@ -86,14 +83,6 @@ LaunchBoards is tailored to four concrete user personas seeking a clutter-free, 
 * **Pain Point:** Managing dozens of administrative consoles, remote desktop profiles, hypervisor management tools, and SSH batch scripts across multiple environments.
 * **Solution:** Centralized, portable launchpad requiring no administrative elevation (UAC-free `RunAsInvoker`), executable directly from a USB stick or network share.
 * **Key Workflow:** Deploying a standardized portable `.exe` with a preconfigured `softwarecenter-profile-v1.json` board set for instant workstation administration.
-
-### High-Intent Search & Discovery Keywords
-* `local-first desktop workspace organizer`
-* `tabbed app launcher Windows`
-* `offline software shortcut manager`
-* `PySide6 desktop launcher`
-* `portable workspace boards Windows 11`
-* `zero telemetry application launcher`
 
 ---
 
@@ -166,22 +155,21 @@ sequenceDiagram
 
 ---
 
-## Comparative Matrix vs. Alternatives
+<a id="comparative-matrix-vs-alternatives"></a>
+## At a glance
 
-LaunchBoards is evaluated against four alternative approaches across 10 architectural and governance dimensions:
-
-| Architectural Dimension | Invariant | **LaunchBoards** | Windows Start Menu / Taskbar | PowerToys Run / Flow Launcher | Stardock Fences / Desktop Organizers | Cloud Dashboard SaaS (Notion / Start.me) |
-|---|---|---|---|---|---|---|
-| **Zero Network Egress** | `INV-LOCAL-01` | **100% Offline (Zero Egress)** | Bing search integration, cloud telemetries | Telemetry / optional web query plugins | License validation ping, updater daemon | Requires constant internet & cloud login |
-| **Unprivileged Execution** | `INV-LOCAL-02` | **Strict RunAsInvoker** | OS component (SYSTEM) | Often requires admin elevation for hooks | Shell extension injecting into explorer.exe | Browser sandboxed, data stored remotely |
-| **Non-Destructive Deletion** | `INV-LOCAL-03` | **Detaches UI reference only** | May trigger app uninstall | No board structuring | Can inadvertently delete source files | Remote link deletion |
-| **Safe Link Resolution** | `INV-LOCAL-04` | **Non-evaluating .lnk parser** | Native shell parsing | Native shell parsing | Native shell parsing | URL hyperlinks only |
-| **Profile & Mutex Isolation** | `INV-LOCAL-05`<br>`INV-LOCAL-06` | **Independent QSettings & Mutex** | Single monolithic system state | Single global background instance | Single shell-hooked desktop state | Multi-tenant cloud account |
-| **Open Schema Interoperability** | `INV-LOCAL-07` | **Standard JSON profile format** | Proprietary binary database | Custom JSON/XML configs | Proprietary registry layout | Proprietary SaaS export formats |
-| **Open Source & Canonical Code**| `INV-LOCAL-08` | **100% Open Source (MIT)** | Proprietary closed-source | Open Source (MIT) | Commercial proprietary | Proprietary SaaS |
-| **Bilingual Parity (EN/DE)** | `INV-LOCAL-09` | **100% Reciprocal parity** | OS language dependent | Variable community translations | Variable translations | English first |
-| **Security Response SLA** | `INV-LOCAL-10` | **Documented 48h SLA** | Unpredictable OS patch cycle | Best-effort GitHub issues | Commercial helpdesk | Commercial SLA |
-| **Zero Installation / Portability** | N/A | **Standalone portable EXE** | Built-in (non-portable) | MSI installer required | Installer + driver hooks required | Web browser dependent |
+| Architectural Dimension | Invariant | **LaunchBoards** |
+|---|---|---|
+| **Zero Network Egress** | `INV-LOCAL-01` | **100% Offline (Zero Egress)** |
+| **Unprivileged Execution** | `INV-LOCAL-02` | **Strict RunAsInvoker** |
+| **Non-Destructive Deletion** | `INV-LOCAL-03` | **Detaches UI reference only** |
+| **Safe Link Resolution** | `INV-LOCAL-04` | **Non-evaluating .lnk parser** |
+| **Profile & Mutex Isolation** | `INV-LOCAL-05`<br>`INV-LOCAL-06` | **Independent QSettings & Mutex** |
+| **Open Schema Interoperability** | `INV-LOCAL-07` | **Standard JSON profile format** |
+| **Open Source & Canonical Code**| `INV-LOCAL-08` | **100% Open Source (MIT)** |
+| **Bilingual Parity (EN/DE)** | `INV-LOCAL-09` | **100% Reciprocal parity** |
+| **Security Response SLA** | `INV-LOCAL-10` | **Documented 48h SLA** |
+| **Zero Installation / Portability** | N/A | **Standalone portable EXE** |
 
 ---
 
@@ -298,10 +286,9 @@ LaunchBoards is part of the **file-bricks** and **open-bricks** desktop tool eco
 
 Security and user privacy are foundational. LaunchBoards executes completely offline and requires no elevated privileges.
 
-If you identify a security issue or vulnerability, please consult our [SECURITY.md](SECURITY.md) policy. We commit to an initial response within **48 hours** and triage within **5 business days**:
+If you identify a security issue or vulnerability, please consult our [SECURITY.md](SECURITY.md) policy. We aim for an initial response within **48 hours** and triage within **5 business days**:
 
-- 📧 Security Team: `security@open-bricks.org`
-- 📧 Maintainer: `lukas@open-bricks.org`
+- 📧 Security Team: `kontakt@lukas-geiger-ai.de`
 
 ---
 

@@ -10,7 +10,6 @@ def _clean_anchor(s: str) -> str:
     return re.sub(r"[\s\-?&.:]", "", s)
 
 
-
 def test_readme_files_exist_and_not_empty():
     readme_en = REPO_ROOT / "README.md"
     readme_de = REPO_ROOT / "README_de.md"
@@ -102,8 +101,7 @@ def test_security_policy_present_and_sla():
 
     assert "48 hours" in content or "48 Stunden" in content
     assert "5 business days" in content or "5 Werktagen" in content
-    assert "security@open-bricks.org" in content
-    assert "security@file-bricks.org" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
 
 
 def test_gitignore_hygiene():
@@ -143,9 +141,6 @@ def test_comparative_matrix_present_and_mapped():
     content_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
     for doc, name in ((content_en, "README.md"), (content_de, "README_de.md")):
-        assert "Windows Start" in doc, f"Windows Start missing in matrix of {name}"
-        assert "PowerToys Run" in doc, f"PowerToys Run missing in matrix of {name}"
-        assert "Stardock Fences" in doc, f"Stardock Fences missing in matrix of {name}"
         for i in range(1, 11):
             inv = f"INV-LOCAL-{i:02d}"
             assert inv in doc, f"{inv} missing from comparative matrix or invariants in {name}"
